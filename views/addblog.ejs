@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('./partials/head') %>
+    <title>Add Blog</title>
+  </head>
+  <body>
+    <%- include('./partials/nav') %>
+
+    <div class="container mt-4">
+      <h2 class="mb-4">Write a New Blog</h2>
+      <form action="/blog" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label for="coverImageUrl" class="form-label">Cover Image</label>
+          <input
+            type="file"
+            class="form-control"
+            id="coverImageUrl"
+            name="coverImageUrl"
+            accept="image/*"
+          />
+          <div class="form-text">Upload a cover image (JPG, PNG, or GIF).</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="title" class="form-label">Blog Title</label>
+          <input
+            type="text"
+            class="form-control"
+            id="title"
+            name="title"
+            placeholder="Enter your blog title"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="body" class="form-label">Your Blog</label>
+          <textarea
+            class="form-control"
+            name="body"
+            id="body"
+            rows="10"
+            cols="50"
+            maxlength="999999"
+            placeholder="Write something amazing..."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+          Publish Blog
+        </button>
+      </form>
+    </div>
+
+    <%- include('./partials/script') %>
+  </body>
+</html>
